@@ -12,7 +12,8 @@ archivos a cualquier servidor web.
 | `css/styles.css` | Estilos |
 | `js/app.js` | Lógica: búsqueda, filtros, ubicación y mapa |
 | `data/talleres.json` | **El listado de talleres.** Es lo único que se edita para actualizar datos |
-| `assets/logo-fedpa.webp` | Logo (sustituir por el archivo oficial si se desea) |
+| `assets/logo-fedpa-348.webp` | Logo del encabezado, 348 × 156 px (sustituir por el archivo oficial si se desea, con el mismo tamaño) |
+| `assets/favicon-48.png` | Icono de la pestaña del navegador, 48 × 48 px |
 
 ## Publicar
 
@@ -28,6 +29,32 @@ python -m http.server 8000
 ```
 
 y abrir `http://localhost:8000`.
+
+`index.html` precarga el listado con una etiqueta
+`<link rel="preload" href="data/talleres.json" …>` en el `<head>`. Esa ruta
+debe ser la misma que el atributo `data-src` de `<main id="tf">`. Si se mueve
+o se renombra `talleres.json`, hay que cambiar las dos.
+
+## Enlaces con filtros
+
+La búsqueda y los filtros se reflejan en la dirección de la página, de modo
+que se puede compartir un enlace ya filtrado:
+
+- `?provincia=chiriqui` — una provincia (en minúsculas, sin acentos y con
+  guiones: `panama-oeste`, `los-santos`…)
+- `?servicio=mecanica` — un servicio
+- `?buscar=rio+abajo` — un texto de búsqueda
+
+Se pueden combinar: `?provincia=panama&servicio=pintura`. Los valores que no
+existen en los datos se ignoran. La ubicación del usuario nunca se escribe
+en la dirección.
+
+## Recomendaciones de servidor
+
+- Servir `index.html` y `data/talleres.json` con `Cache-Control: no-cache`
+  para que los cambios en el listado se vean de inmediato. El navegador sigue
+  usando su copia si el archivo no ha cambiado.
+- Activar compresión gzip o brotli para `html`, `css`, `js` y `json`.
 
 ## Actualizar el listado
 
@@ -51,7 +78,7 @@ Edite `data/talleres.json`. Cada taller es un objeto:
   "Llamar"; todos se muestran en la tarjeta. Una nota entre paréntesis
   (por ejemplo `(noche)`) se muestra pero no se marca.
 - `whatsapp`: `null` si no tiene. El botón solo aparece cuando hay un número.
-- `emails`: lista; puede estar vacía (`[]`). El botón "Email" solo aparece
+- `emails`: lista; puede estar vacía (`[]`). El botón "Correo" solo aparece
   cuando hay al menos uno.
 - `lat` / `lng`: `null` si aún no se conocen. El taller aparece en el
   listado pero no en el mapa, y "Cómo llegar" busca por nombre y dirección.
@@ -65,7 +92,12 @@ lugar de usar `index.html`:
 
 1. Cargar `css/styles.css` y `js/app.js` en esa página.
 2. Copiar el bloque `<main id="tf" …> … </main>` de `index.html`.
-3. Ajustar el atributo `data-src` de ese bloque a la ruta de `talleres.json`.
+3. Ajustar el atributo `data-src` de ese bloque a la ruta de `talleres.json`
+   (y, si se desea precargar el listado, copiar también la etiqueta
+   `<link rel="preload">` con esa misma ruta).
+
+Al incrustarlo, la aplicación añade `provincia`, `servicio` y `buscar` a la
+dirección de la página anfitriona y conserva los demás parámetros.
 
 Todos los estilos de la aplicación están limitados a `#tf`, por lo que no
 afectan al resto de la página.
