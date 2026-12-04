@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talleres Autorizados | Seguros FEDPA</title>
+<meta name="description" content="Encuentra el taller autorizado de Seguros FEDPA más cercano a ti. Listado por provincia con dirección, teléfonos, correo y mapa.">
+<link rel="icon" href="assets/logo-fedpa.webp">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="tf-page">
+
+<!-- ENCABEZADO -->
+<header class="tf-header">
+  <a class="tf-logo" href="https://www.segfedpa.com" target="_blank" rel="noopener">
+    <img src="assets/logo-fedpa.webp" alt="Seguros FEDPA, S.A." width="750" height="336">
+  </a>
+  <nav class="tf-nav" aria-label="Principal">
+    <a class="tf-nav-phone" href="tel:+5073405425">
+      <span class="tf-nav-phone-label">Centro de Atención</span>
+      <strong>(507) 340-5425</strong>
+    </a>
+    <a class="tf-nav-link" href="#tf" aria-current="page">Talleres</a>
+  </nav>
+</header>
+
+<!-- APLICACIÓN -->
+<main id="tf" data-src="data/talleres.json">
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Talleres<br><span>Autorizados</span></h1>
+      <p class="hero-sub">Encuentra el taller autorizado más cercano a ti</p>
+      <div class="hero-btns">
+        <button type="button" class="locbtn" id="tf-loc-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Usar mi ubicación
+        </button>
+        <button type="button" class="mapbtn" id="tf-map-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+          Ver Mapa
+        </button>
+      </div>
+      <p class="st" id="tf-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="search-wrap" aria-label="Buscar talleres">
+    <div class="srch-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <input type="search" id="tf-search" placeholder="Buscar por nombre o ubicación..." aria-label="Buscar por nombre o ubicación" autocomplete="off">
+    </div>
+    <div class="filter-row">
+      <select class="prov-sel" id="tf-prov" aria-label="Filtrar por provincia">
+        <option value="">&#9776; Todas las provincias</option>
+      </select>
+      <select class="prov-sel" id="tf-serv" aria-label="Filtrar por servicio">
+        <option value="">Todos los servicios</option>
+      </select>
+    </div>
+    <div class="res-row">
+      <span class="res-label">Resultados</span>
+      <span class="res-count" id="tf-count" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="list-wrap">
+    <div class="cards-grid" id="tf-list">
+      <p class="empty">Cargando talleres…</p>
+    </div>
+  </section>
+
+  <!-- MODAL DEL MAPA -->
+  <div id="tf-map-modal" role="dialog" aria-modal="true" aria-labelledby="tf-map-header-title">
+    <div id="tf-map-modal-inner">
+      <div id="tf-map-header">
+        <div id="tf-map-header-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
+          <h2 id="tf-map-header-title">Mapa de Talleres</h2>
+          <span id="tf-map-header-count">0 talleres</span>
+        </div>
+        <button type="button" id="tf-map-close" aria-label="Cerrar mapa">&#x2715;</button>
+      </div>
+      <div id="tf-leaflet-map"></div>
+    </div>
+  </div>
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer class="tf-footer">
+  <div class="tf-footer-inner">
+    <div>
+      <strong>Seguros FEDPA, S.A.</strong>
+      <span>Centro de Atención: <a href="tel:+5073405425">(507) 340-5425</a></span>
+    </div>
+    <div class="tf-footer-links">
+      <a href="https://www.segfedpa.com" target="_blank" rel="noopener">www.segfedpa.com</a>
+      <a href="https://www.segfedpa.com/images/Documentos/POLITICAS-DE-PROTECCION-DE-DATOS.pdf" target="_blank" rel="noopener">Política de protección de datos</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>

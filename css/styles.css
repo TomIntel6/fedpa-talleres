@@ -1,0 +1,165 @@
+/* =====================================================================
+   Talleres Autorizados — Seguros FEDPA
+   Todo lo que empieza por "#tf" es la aplicación (se puede incrustar en
+   otra página). ".tf-header", ".tf-footer" y ".tf-page" son el marco de
+   la página independiente.
+   ===================================================================== */
+
+/* ===== PÁGINA ===== */
+.tf-page{margin:0;background:#f0f4f8;font-family:'Segoe UI',Arial,sans-serif;color:#0d1b3e;min-height:100vh;display:flex;flex-direction:column}
+.tf-page main{flex:1}
+
+/* ===== ENCABEZADO ===== */
+.tf-header{background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 24px;box-shadow:0 1px 0 #e0e8f4}
+.tf-logo{display:block;flex-shrink:0}
+.tf-logo img{display:block;height:52px;width:auto}
+.tf-nav{display:flex;align-items:center;gap:22px}
+.tf-nav-link{color:#0d1b3e;font-weight:600;text-decoration:none;font-size:1.05rem;border-bottom:2px solid #0d1b3e;padding-bottom:2px}
+.tf-nav-phone{display:flex;flex-direction:column;align-items:flex-end;color:#1a3168;text-decoration:none;line-height:1.25;font-size:.95rem}
+.tf-nav-phone-label{font-size:.72rem;color:#5a7090;text-transform:uppercase;letter-spacing:.04em}
+.tf-nav-phone:hover strong{text-decoration:underline}
+
+/* ===== PIE ===== */
+.tf-footer{background:#0d1b3e;color:rgba(255,255,255,.8);font-size:.9rem;padding:22px 24px}
+.tf-footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;align-items:center}
+.tf-footer-inner>div{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.tf-footer strong{color:#fff}
+.tf-footer a{color:#8ec5ff;text-decoration:none}
+.tf-footer a:hover{text-decoration:underline}
+
+/* ===== BASE DE LA APLICACIÓN ===== */
+#tf{font-family:'Segoe UI',Arial,sans-serif;font-size:17.6px;width:100%;margin:0;padding:0;box-sizing:border-box;display:block}
+#tf *,#tf *::before,#tf *::after{box-sizing:inherit}
+#tf button,#tf input,#tf select{font-family:inherit}
+#tf :focus-visible{outline:3px solid #4da6ff;outline-offset:2px}
+
+/* ===== HERO ===== */
+#tf .hero{background:linear-gradient(135deg,#0d1b3e 0%,#1a3168 60%,#1e4080 100%);padding:40px 24px;position:relative;overflow:hidden}
+#tf .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,.04);border-radius:50%}
+#tf .hero::after{content:'';position:absolute;bottom:-80px;right:40px;width:180px;height:180px;background:rgba(255,255,255,.04);border-radius:50%}
+#tf .hero-content{position:relative;z-index:1;max-width:680px}
+#tf .hero-title{margin:0 0 4px;font-size:2em;font-weight:800;color:#fff;line-height:1.1}
+#tf .hero-title span{color:#4da6ff}
+#tf .hero-sub{color:rgba(255,255,255,.7);font-size:.95em;margin:0 0 24px;line-height:1.4}
+#tf .hero-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#tf .locbtn,#tf .mapbtn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.45);color:#fff;padding:12px 24px;border-radius:50px;cursor:pointer;font-size:.95em;font-weight:600;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s}
+#tf .locbtn:hover,#tf .mapbtn:hover{background:rgba(255,255,255,.25)}
+#tf .locbtn[disabled]{opacity:.7;cursor:progress}
+#tf .st{color:rgba(255,255,255,.85);font-size:.85em;margin:10px 0 0;text-align:left;min-height:1.2em}
+
+/* ===== BÚSQUEDA ===== */
+#tf .search-wrap{background:#f0f4f8;padding:20px 24px 16px}
+#tf .srch-box{position:relative;margin-bottom:12px}
+#tf .srch-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#888;pointer-events:none}
+#tf .srch-box input{width:100%;padding:12px 16px 12px 42px;border:1.5px solid #dde3ec;border-radius:50px;font-size:.95em;background:#fff;color:#0d1b3e;outline:none;-webkit-appearance:none;appearance:none}
+#tf .srch-box input:focus{border-color:#4da6ff}
+#tf .filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#tf .prov-sel{-webkit-appearance:none;appearance:none;background:#1a3168 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 12px center;color:#fff;border:none;padding:10px 36px 10px 14px;border-radius:50px;font-size:.9em;font-weight:600;cursor:pointer;max-width:100%}
+#tf .prov-sel option{color:#0d1b3e;background:#fff}
+#tf .res-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+#tf .res-label{font-weight:700;font-size:.95em;color:#1a3168}
+#tf .res-count{font-size:.82em;color:#5a7090}
+
+/* ===== TARJETAS ===== */
+#tf .list-wrap{background:#f0f4f8;padding:0 24px 24px}
+#tf .cards-grid{display:grid;grid-template-columns:1fr;gap:12px}
+#tf .empty{grid-column:1/-1;text-align:center;color:#5a7090;padding:24px 0;margin:0}
+#tf .card{background:#fff;border-radius:14px;border:1.5px solid #e0e8f4;border-left:4px solid #1a3168;padding:16px 16px 14px;box-shadow:0 2px 8px rgba(13,27,62,.07);display:flex;flex-direction:column;min-width:0}
+#tf .ch{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}
+#tf .cn{font-size:1.05em;font-weight:700;color:#0d1b3e;margin:0;line-height:1.25;overflow-wrap:anywhere}
+#tf .badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0}
+#tf .pr{background:#eef3fb;color:#1a3168;padding:3px 12px;border-radius:50px;font-size:.75em;font-weight:600;white-space:nowrap;border:1px solid #c5d5ee}
+#tf .mc{background:#fff3e0;color:#e65100;padding:3px 12px;border-radius:50px;font-size:.75em;font-weight:600;white-space:nowrap;border:1px solid #ffd9a8}
+#tf .chips{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;padding:0}
+#tf .chips li{color:#1a73e8;background:#eaf2fe;font-size:.76em;font-weight:600;padding:3px 10px;border-radius:50px}
+#tf .addr,#tf .tels{display:flex;align-items:flex-start;gap:6px;color:#5a7090;font-size:.85em;margin-bottom:6px;line-height:1.35}
+#tf .addr svg,#tf .tels svg{flex-shrink:0;margin-top:3px}
+#tf .tels a{color:#1a3168;font-weight:600;text-decoration:none;white-space:nowrap}
+#tf .tels a:hover{text-decoration:underline}
+#tf .tels .note{color:#5a7090;font-weight:400}
+#tf .dist{color:#1a73e8;font-size:.82em;margin-bottom:6px;font-weight:600}
+#tf .br{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+#tf .ir,#tf .ph,#tf .wa,#tf .em{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:50px;cursor:pointer;font-size:.85em;font-weight:600;padding:9px 16px;text-decoration:none;white-space:nowrap;transition:background .2s}
+#tf .ir{background:#0d1b3e;color:#fff}
+#tf .ph{background:#1a3168;color:#fff}
+#tf .wa{background:#25d366;color:#fff}
+#tf .em{background:#fff;color:#1a3168;box-shadow:inset 0 0 0 1.5px #c5d5ee}
+#tf .ir:hover{background:#1a3168}
+#tf .ph:hover{background:#0d1b3e}
+#tf .wa:hover{background:#1da851}
+#tf .em:hover{background:#eef3fb}
+
+/* ===== MODAL DEL MAPA ===== */
+#tf-map-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#tf-map-modal.open{display:block}
+#tf-map-modal-inner{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,1000px);height:min(88vh,700px);background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#tf-map-header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(135deg,#0d1b3e 0%,#1a3168 100%);color:#fff;flex-shrink:0}
+#tf-map-header-left{display:flex;align-items:center;gap:10px}
+#tf-map-header-title{font-size:1.05em;font-weight:700;margin:0}
+#tf-map-header-count{background:rgba(255,255,255,.2);border-radius:50px;padding:3px 12px;font-size:.82em;font-weight:600;white-space:nowrap}
+#tf-map-close{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1.2em;display:flex;align-items:center;justify-content:center;transition:background .2s;flex-shrink:0}
+#tf-map-close:hover{background:rgba(255,255,255,.3)}
+#tf-leaflet-map{flex:1;width:100%;background:#e8eef5}
+#tf .map-msg{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#5a7090}
+
+/* Ventana emergente de cada pin */
+#tf .pop{font-family:'Segoe UI',Arial,sans-serif;min-width:190px;max-width:240px}
+#tf .pop-n{color:#0d1b3e;font-size:14.5px;font-weight:700;display:block;margin-bottom:2px}
+#tf .pop-s{color:#1a73e8;font-size:12.5px;font-weight:600;display:block}
+#tf .pop-a{color:#555;font-size:12.5px;margin:4px 0 10px;line-height:1.3}
+#tf .pop .br{gap:6px;padding-top:0}
+#tf .pop .br a{font-size:12.5px;padding:7px 12px;color:#fff}
+#tf .pop .br a.em{color:#1a3168}
+#tf .pop-user{color:#1565c0;font-weight:700}
+
+/* ===== TABLET (600px+) ===== */
+@media(min-width:600px){
+  #tf .cards-grid{grid-template-columns:repeat(2,1fr)}
+  #tf .srch-box{margin-bottom:10px}
+}
+
+/* ===== ESCRITORIO (960px+) ===== */
+@media(min-width:960px){
+  .tf-header{padding:14px 60px}
+  .tf-footer{padding:24px 60px}
+  #tf .hero{padding:56px 60px 64px}
+  #tf .hero-title{font-size:3em}
+  #tf .hero-sub{font-size:1.05em;max-width:520px}
+  #tf .search-wrap{padding:28px 60px 20px}
+  #tf .list-wrap{padding:0 60px 40px}
+  #tf .cards-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+  #tf .srch-box{max-width:600px}
+  #tf .prov-sel{font-size:.95em}
+  #tf .res-row{margin-top:18px}
+}
+
+/* ===== ESCRITORIO GRANDE (1280px+) ===== */
+@media(min-width:1280px){
+  .tf-header{padding:14px 80px}
+  .tf-footer{padding:24px 80px}
+  #tf .hero{padding:64px 80px 72px}
+  #tf .search-wrap{padding:32px 80px 24px}
+  #tf .list-wrap{padding:0 80px 48px}
+}
+
+/* ===== TELÉFONOS PEQUEÑOS ===== */
+@media(max-width:480px){
+  .tf-header{padding:10px 16px}
+  .tf-logo img{height:40px}
+  .tf-nav{gap:14px}
+  .tf-nav-phone-label{display:none}
+  #tf{font-size:16px}
+  #tf .hero{padding:32px 16px}
+  #tf .search-wrap{padding:16px 16px 14px}
+  #tf .list-wrap{padding:0 16px 20px}
+  #tf .locbtn,#tf .mapbtn{padding:11px 18px}
+  #tf .prov-sel{flex:1 1 100%}
+  #tf-map-modal-inner{width:100vw;height:100%;border-radius:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #tf *{transition:none!important}
+}
+
+/* Leaflet espera el modelo de caja estándar dentro del mapa */
+#tf-leaflet-map,#tf-leaflet-map *,#tf-leaflet-map *::before,#tf-leaflet-map *::after{box-sizing:content-box}
